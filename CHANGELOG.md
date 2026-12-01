@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Upgrade Requests to 2.32.4 to fix security issues.
+
 ## [Version 1.7.0](https://github.com/dataiku/dss-plugin-api-connect/releases/tag/v1.7.0) - Feature - 2026-11-09
 
 - Added Cobuild support to the API Connect datasets
