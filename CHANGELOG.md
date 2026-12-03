@@ -1,5 +1,9 @@
 # Changelog
 
+## [Version 1.8.0](https://github.com/dataiku/dss-plugin-api-connect/releases/tag/v1.8.0) - Security fix - 2026-12-01
+
+- Upgrade Requests to 2.32.4 to fix security issues. Breaking change: dropped support for Python 3.6 and 3.7
+
 ## [Version 1.7.0](https://github.com/dataiku/dss-plugin-api-connect/releases/tag/v1.7.0) - Feature - 2026-11-09
 
 - Added Cobuild support to the API Connect datasets

@@ -1,11 +1,22 @@
 import json
 import math
 from collections import defaultdict
+from pathlib import Path
 from jsonpath_ng.ext import parse
 from api_connect_safe_logger import SafeLogger
 
 
 logger = SafeLogger("api-connect plugin utils")
+
+
+def get_plugin_version():
+    manifest_path = Path(__file__).resolve().parents[1] / "plugin.json"
+    try:
+        with manifest_path.open(encoding="utf-8") as manifest:
+            return json.load(manifest)["version"]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        logger.warning("Could not read the API Connect version from plugin.json ({})".format(error))
+        return "unknown"
 
 
 def get_dku_key_values(endpoint_query_string):

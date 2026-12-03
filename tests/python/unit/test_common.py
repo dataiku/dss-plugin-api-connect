@@ -77,8 +77,8 @@ class TestCommonMethods:
             sleep_durations.append(duration)
             clock[0] += duration
 
-        monkeypatch.setattr("rest_api_client.time.time", lambda: clock[0])
-        monkeypatch.setattr("rest_api_client.time.sleep", sleep)
+        monkeypatch.setattr("api_connect_rest_api_client.time.time", lambda: clock[0])
+        monkeypatch.setattr("api_connect_rest_api_client.time.sleep", sleep)
 
         client = object.__new__(RestAPIClient)
         client.retry_handler = RetryHandler(
