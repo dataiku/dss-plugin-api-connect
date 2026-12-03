@@ -6,7 +6,7 @@ from dataiku.customrecipe import (
 import pandas as pd
 from api_connect_safe_logger import SafeLogger
 from api_connect_dku_utils import (
-    get_dku_key_values, get_endpoint_parameters, get_secure_credentials,
+    get_dku_key_values, get_endpoint_parameters, get_plugin_version, get_secure_credentials,
     get_user_secrets, get_retry_handler_parameters_from_config
 )
 from api_connect_rest_api_recipe_session import RestApiRecipeSession
@@ -33,7 +33,7 @@ def get_partitioning_keys(id_list, dku_flow_variables):
     return partitioning_keys
 
 
-logger.info('API-Connect plugin recipe v{}'.format(DKUConstants.PLUGIN_VERSION))
+logger.info('API-Connect plugin recipe v{}'.format(get_plugin_version()))
 
 input_A_names = get_input_names_for_role('input_A_role')
 config = get_recipe_config()

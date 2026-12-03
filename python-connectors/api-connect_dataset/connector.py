@@ -3,7 +3,7 @@ from dataikuapi.utils import DataikuException
 from api_connect_safe_logger import SafeLogger
 from api_connect_rest_api_client import RestAPIClient
 from api_connect_dku_utils import (
-    get_dku_key_values, get_endpoint_parameters,
+    get_dku_key_values, get_endpoint_parameters, get_plugin_version,
     parse_keys_for_json, get_value_from_path, get_secure_credentials,
     decode_csv_data, decode_bytes, get_user_secrets, get_retry_handler_parameters_from_config
 )
@@ -19,7 +19,7 @@ class RestAPIConnector(Connector):
 
     def __init__(self, config, plugin_config):
         Connector.__init__(self, config, plugin_config)  # pass the parameters to the base class
-        logger.info('API-Connect plugin connector v{}'.format(DKUConstants.PLUGIN_VERSION))
+        logger.info('API-Connect plugin connector v{}'.format(get_plugin_version()))
         logger.info("config={}".format(logger.filter_secrets(config)))
         endpoint_parameters = get_endpoint_parameters(config)
         secure_credentials = get_secure_credentials(config)
