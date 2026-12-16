@@ -40,6 +40,39 @@
             ]
         },
         {
+            "name": "use_proxy",
+            "label": "Use proxy",
+            "type": "BOOLEAN",
+            "defaultValue": false
+        },
+        {
+            "name": "proxy_http_url",
+            "label": "HTTP proxy URL",
+            "description": "Proxy for HTTP requests, e.g. http://proxy.example.com:8080. Leave blank to use default settings.",
+            "type": "STRING",
+            "visibilityCondition": "model.use_proxy==true"
+        },
+        {
+            "name": "proxy_https_url",
+            "label": "HTTPS proxy URL",
+            "description": "Proxy for HTTPS requests, e.g. http://proxy.example.com:8080. Leave blank to use default settings.",
+            "type": "STRING",
+            "visibilityCondition": "model.use_proxy==true"
+        },
+        {
+            "name": "proxy_username",
+            "label": "Proxy username",
+            "description": "Optional credentials apply to both configured proxies.",
+            "type": "STRING",
+            "visibilityCondition": "model.use_proxy==true"
+        },
+        {
+            "name": "proxy_password",
+            "label": "Proxy password",
+            "type": "PASSWORD",
+            "visibilityCondition": "model.use_proxy==true"
+        },
+        {
             "name": "use_mtls",
             "label": "Use mTLS",
             "description": "",

@@ -2,6 +2,7 @@ import requests
 import time
 import copy
 import tempfile
+from urllib.parse import quote, urlsplit
 from api_connect_pagination import Pagination
 from api_connect_safe_logger import SafeLogger
 from api_connect_loop_detector import LoopDetector
@@ -18,6 +19,38 @@ class RestAPIClientError(ValueError):
     pass
 
 
+def get_proxies(preset):
+    if not preset.get("use_proxy"):
+        return {}
+    username = preset.get("proxy_username")
+    password = preset.get("proxy_password") or ""
+    if password and not username:
+        raise RestAPIClientError("A proxy password requires a proxy username.")
+    proxies = {}
+    for scheme in ("http", "https"):
+        url = (preset.get("proxy_{}_url".format(scheme)) or "").strip()
+        if url:
+            proxies[scheme] = _format_proxy_url(url, username, password)
+    if not proxies:
+        raise RestAPIClientError("Enter at least one proxy URL.")
+    return proxies
+
+
+def _format_proxy_url(url, username, password):
+    try:
+        proxy = urlsplit(url)
+        if (proxy.scheme not in ("http", "https") or not proxy.hostname or proxy.port == 0
+                or proxy.username is not None or proxy.path not in ("", "/") or proxy.query or proxy.fragment
+                or any(character.isspace() for character in proxy.netloc)):
+            raise ValueError
+    except ValueError:
+        raise RestAPIClientError("Enter an HTTP or HTTPS proxy URL without credentials or a path.") from None
+    if username:
+        netloc = "{}:{}@{}".format(quote(username, safe=""), quote(password, safe=""), proxy.netloc)
+        proxy = proxy._replace(netloc=netloc)
+    return proxy.geturl()
+
+
 class RestAPIClient(object):
 
     def __init__(self, credential, secure_credentials, endpoint, custom_key_values={}, session=None, behaviour_when_error=None, retry_handler=None):
@@ -30,7 +63,8 @@ class RestAPIClient(object):
         #  presets_variables contains all variables available in templates using the {{variable_name}} notation
         self.presets_variables = {}
         self.presets_variables.update(endpoint)
-        self.presets_variables.update(credential)
+        self.proxies = get_proxies(secure_credentials or credential)
+        self.presets_variables.update({key: value for key, value in credential.items() if not key.startswith("proxy_")})
         self.presets_variables.update(custom_key_values)
 
         #  requests_kwargs contains **kwargs used for requests
@@ -227,6 +261,8 @@ class RestAPIClient(object):
         return self.request_with_errors_retry(method, url, **kwargs)
 
     def request_with_errors_retry(self, method, url, **kwargs):
+        if self.proxies:
+            kwargs["proxies"] = self.proxies.copy()
         response = None
         while self.retry_handler.should_retry(response):
             self.enforce_throttling()
