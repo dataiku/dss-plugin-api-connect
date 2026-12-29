@@ -1,8 +1,9 @@
 # Changelog
 
-## [Version 1.8.1](https://github.com/dataiku/dss-plugin-api-connect/releases/tag/v1.8.1) - Security fix - 2026-12-08
+## [Version 1.9.0](https://github.com/dataiku/dss-plugin-api-connect/releases/tag/v1.9.0) - Security fix - 2026-12-29
 
 - Upgrade Requests to 2.33.1 to fix security issues.
+- Removed PYTHON38 and PYTHON39 interpreters
 
 ## [Version 1.8.0](https://github.com/dataiku/dss-plugin-api-connect/releases/tag/v1.8.0) - Security fix - 2026-12-01
 
